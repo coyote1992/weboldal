@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brushwork Painting Co.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plaster: #F3EEE6;
+    --plaster-2: #E9E2D6;
+    --ink: #1D1B18;
+    --ink-soft: #5B554C;
+    --line: #D8CFBF;
+    --accent: #C2562B;
+    --accent-ink: #fff;
+    --radius: 18px;
+    --serif: "Instrument Serif", Georgia, serif;
+    --sans: "Inter Tight", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--plaster); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 400; letter-spacing: -0.01em; line-height: 1.02; }
+  h2 { font-size: clamp(40px, 5.5vw, 72px); }
+  h2 em, h1 em { font-style: italic; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 500; font-size: 15px; transition: transform .2s ease, background .2s ease; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-accent { background: var(--accent); color: var(--accent-ink); }
+  .btn-accent:hover { background: #A8461F; }
+  .btn-ghost { border: 1px solid rgba(255,255,255,.5); color: #fff; }
+  .btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+  /* Nav */
+  .nav { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 50; width: min(1192px, calc(100% - 32px));
+         display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 22px;
+         background: rgba(243,238,230,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-radius: 999px; box-shadow: 0 6px 30px rgba(0,0,0,.08); }
+  .logo { font-family: var(--serif); font-size: 24px; display: flex; align-items: center; gap: 10px; }
+  .logo-mark { width: 22px; height: 22px; border-radius: 50%; background: conic-gradient(var(--accent) 0 25%, #8A9A7B 0 50%, #D9B36C 0 75%, #3F5368 0); }
+  .nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; color: var(--ink-soft); }
+  .nav ul a:hover { color: var(--ink); }
+  .nav .btn { padding: 10px 18px; }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; color: #fff; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; object-position: center 40%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,12,.25) 0%, rgba(20,16,12,.15) 35%, rgba(20,16,12,.78) 100%); }
+  .hero-inner { position: relative; z-index: 1; width: 100%; padding-bottom: 64px; padding-top: 140px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: end; }
+  .hero .eyebrow { color: rgba(255,255,255,.8); margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(56px, 9vw, 132px); }
+  .hero-side p { font-size: 18px; color: rgba(255,255,255,.88); margin-bottom: 28px; max-width: 420px; }
+  .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  /* Trust strip */
+  .stats { border-bottom: 1px solid var(--line); }
+  .stats .wrap { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stat { padding: 32px 0; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 28px; }
+  .stat b { font-family: var(--serif); font-weight: 400; font-size: 44px; display: block; line-height: 1; margin-bottom: 6px; }
+  .stat span { color: var(--ink-soft); font-size: 14px; }
+
+  section { padding: 120px 0; }
+  .section-head { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; margin-bottom: 56px; }
+  .section-head > p { color: var(--ink-soft); max-width: 440px; justify-self: end; }
+  .section-head .eyebrow { margin-bottom: 16px; }
+
+  /* Services */
+  .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .service { background: #fff; border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+  .service-img { aspect-ratio: 4/3.4; overflow: hidden; }
+  .service-img img { transition: transform .6s ease; }
+  .service:hover .service-img img { transform: scale(1.04); }
+  .service-body { padding: 24px 26px 28px; }
+  .service-body .num { font-size: 13px; color: var(--ink-soft); }
+  .service h3 { font-size: 34px; margin: 6px 0 10px; }
+  .service p { color: var(--ink-soft); font-size: 15.5px; }
+
+  /* Colour */
+  .colour { background: var(--ink); color: var(--plaster); }
+  .colour-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .colour-img { border-radius: var(--radius); overflow: hidden; aspect-ratio: 4/4.4; position: relative; transition: background .5s ease; }
+  .colour-img img { mix-blend-mode: normal; }
+  .colour .eyebrow { color: rgba(243,238,230,.6); margin-bottom: 16px; }
+  .colour p.lead { color: rgba(243,238,230,.75); margin: 24px 0 36px; max-width: 460px; }
+  .swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 36px; }
+  .swatch { border: 0; cursor: pointer; text-align: left; background: rgba(255,255,255,.04); border-radius: 12px; padding: 8px; color: var(--plaster); font: inherit; outline: 1px solid rgba(255,255,255,.08); transition: outline-color .2s, transform .2s; }
+  .swatch:hover { transform: translateY(-2px); }
+  .swatch[aria-pressed="true"] { outline: 2px solid var(--plaster); }
+  .chip { height: 64px; border-radius: 7px; margin-bottom: 8px; }
+  .swatch b { display: block; font-weight: 500; font-size: 14px; }
+  .swatch small { font-size: 12px; color: rgba(243,238,230,.55); }
+  .room { height: 120px; border-radius: 12px; position: relative; overflow: hidden; transition: background-color .5s ease; display: flex; align-items: flex-end; padding: 14px 16px; font-size: 13px; color: rgba(0,0,0,.55); }
+  .room::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26px; background: rgba(0,0,0,.08); }
+  .room span { position: relative; }
+
+  /* Process */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: step; }
+  .step { border-top: 1px solid var(--ink); padding-top: 22px; }
+  .step .n { font-size: 13px; letter-spacing: .1em; color: var(--ink-soft); }
+  .step h3 { font-size: 30px; margin: 10px 0 10px; }
+  .step p { color: var(--ink-soft); font-size: 15.5px; }
+
+  /* Gallery / quote */
+  .feature { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+  .feature-img { border-radius: var(--radius); overflow: hidden; min-height: 560px; }
+  .feature-stack { display: grid; grid-template-rows: 1fr auto; gap: 20px; }
+  .quote { background: var(--plaster-2); border-radius: var(--radius); padding: 44px; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
+  .quote blockquote { font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); line-height: 1.12; }
+  .quote cite { font-style: normal; font-size: 14px; color: var(--ink-soft); }
+  .mini { border-radius: var(--radius); overflow: hidden; aspect-ratio: 16/8; }
+
+  /* Contact */
+  .contact { padding: 0 0 24px; }
+  .contact-card { position: relative; border-radius: 28px; overflow: hidden; color: #fff; padding: 96px 64px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+  .contact-card > img { position: absolute; inset: 0; z-index: 0; }
+  .contact-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,16,12,.85), rgba(20,16,12,.55)); }
+  .contact-card > *:not(img) { position: relative; z-index: 1; }
+  .contact-card h2 { font-size: clamp(44px, 6vw, 84px); }
+  .contact-card p { color: rgba(255,255,255,.8); margin-top: 18px; max-width: 420px; }
+  form { background: var(--plaster); color: var(--ink); border-radius: var(--radius); padding: 28px; display: grid; gap: 12px; }
+  label { font-size: 13px; color: var(--ink-soft); display: grid; gap: 6px; }
+  input, select, textarea { font: inherit; font-size: 15px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); }
+  textarea { resize: vertical; min-height: 84px; }
+  form .btn { justify-content: center; border: 0; cursor: pointer; margin-top: 4px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+  footer { padding: 40px 0 48px; color: var(--ink-soft); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    .nav ul { display: none; }
+    .hero-inner, .section-head, .colour-grid, .feature, .contact-card { grid-template-columns: 1fr; }
+    .section-head > p { justify-self: start; }
+    .services, .steps { grid-template-columns: 1fr; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; }
+    .stat:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    section { padding: 80px 0; }
+    .feature-img { min-height: 380px; }
+    .contact-card { padding: 48px 22px; }
+  }
+  @media (max-width: 520px) {
+    .wrap { padding: 0 16px; }
+    .swatches { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .row { grid-template-columns: 1fr; }
+    .quote { padding: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <a href="#top" class="logo"><span class="logo-mark" aria-hidden="true"></span>Brushwork</a>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#colour">Colour</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#work">Work</a></li>
+  </ul>
+  <a href="#contact" class="btn btn-accent">Free quote</a>
+</nav>
+
+<header class="hero" id="top">
+  <img src="images/hero-paint-cans.jpg" alt="Open paint cans in a range of warm colours, seen from above">
+  <div class="wrap hero-inner">
+    <div>
+      <p class="eyebrow">Interior &amp; exterior painting since 2009</p>
+      <h1>Walls worth<br>coming <em>home</em> to.</h1>
+    </div>
+    <div class="hero-side">
+      <p>Careful prep, clean lines and colours chosen with you. We paint homes and businesses, and leave them tidier than we found them.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-accent">Get a free quote →</a>
+        <a href="#work" class="btn btn-ghost">See our work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><b>1,200+</b><span>Rooms painted</span></div>
+    <div class="stat"><b>4.9★</b><span>Average review</span></div>
+    <div class="stat"><b>48h</b><span>Quote turnaround</span></div>
+    <div class="stat"><b>3 yr</b><span>Workmanship guarantee</span></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">What we do</p>
+        <h2>Three things,<br>done <em>properly</em>.</h2>
+      </div>
+      <p>Every job starts with the boring part: filling, sanding, masking and priming. It's why our finishes last years, not seasons.</p>
+    </div>
+    <div class="services">
+      <article class="service">
+        <div class="service-img"><img src="images/interior.jpg" alt="Bright living room with a sage green feature wall"></div>
+        <div class="service-body">
+          <span class="num">01</span>
+          <h3>Interior</h3>
+          <p>Walls, ceilings, trim and doors. Low-odour paints, furniture protected, rooms usable again the same evening.</p>
+        </div>
+      </article>
+      <article class="service">
+        <div class="service-img"><img src="images/exterior.jpg" alt="Freshly painted blue-grey porch with a black front door"></div>
+        <div class="service-body">
+          <span class="num">02</span>
+          <h3>Exterior</h3>
+          <p>Facades, windows, fences and porches. Weather-rated coatings that stand up to sun, rain and frost.</p>
+        </div>
+      </article>
+      <article class="service">
+        <div class="service-img"><img src="images/commercial.jpg" alt="Painter on a ladder painting a white building exterior"></div>
+        <div class="service-body">
+          <span class="num">03</span>
+          <h3>Commercial</h3>
+          <p>Offices, shops and restaurants, painted out of hours so you never have to close the doors.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="colour" id="colour">
+  <div class="wrap colour-grid">
+    <div class="colour-img" id="colourImg"><img src="images/swatches.jpg" alt="Paint brush resting on a fan of colour swatches"></div>
+    <div>
+      <p class="eyebrow">Free colour consultation</p>
+      <h2>Not sure about<br><em>the green?</em></h2>
+      <p class="lead">Pick a few you like. We'll bring large samples to your space and look at them in your light, morning and evening, before anything goes on the wall.</p>
+      <div class="swatches" role="group" aria-label="Sample colours">
+        <button class="swatch" data-c="#B9C1A8" aria-pressed="true"><div class="chip" style="background:#B9C1A8"></div><b>Sage</b><small>Calm, earthy</small></button>
+        <button class="swatch" data-c="#E8DCC6" aria-pressed="false"><div class="chip" style="background:#E8DCC6"></div><b>Linen</b><small>Warm neutral</small></button>
+        <button class="swatch" data-c="#C9785A" aria-pressed="false"><div class="chip" style="background:#C9785A"></div><b>Terracotta</b><small>Sun-baked</small></button>
+        <button class="swatch" data-c="#5D7388" aria-pressed="false"><div class="chip" style="background:#5D7388"></div><b>Harbour</b><small>Deep blue-grey</small></button>
+        <button class="swatch" data-c="#D9B36C" aria-pressed="false"><div class="chip" style="background:#D9B36C"></div><b>Ochre</b><small>Golden</small></button>
+        <button class="swatch" data-c="#2F3A33" aria-pressed="false"><div class="chip" style="background:#2F3A33"></div><b>Forest</b><small>Moody, rich</small></button>
+      </div>
+      <div class="room" id="room" style="background-color:#B9C1A8"><span id="roomLabel">Preview: Sage</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2>From first call<br>to final <em>coat</em>.</h2>
+      </div>
+      <p>One point of contact, a fixed written quote, and a clear start and finish date. No surprises halfway through.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><span class="n">01 · VISIT</span><h3>Free walkthrough</h3><p>We measure up, check the surfaces and talk through what you want.</p></div>
+      <div class="step"><span class="n">02 · QUOTE</span><h3>Fixed price</h3><p>A written, itemised quote within 48 hours. The price doesn't move.</p></div>
+      <div class="step"><span class="n">03 · PAINT</span><h3>Prep, then paint</h3><p>Floors covered, edges masked, two coats minimum. Tidy every evening.</p></div>
+      <div class="step"><span class="n">04 · CHECK</span><h3>Walkthrough &amp; touch-up</h3><p>We go over every room with you and fix anything before we leave.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work" style="padding-top:0">
+  <div class="wrap feature">
+    <div class="feature-img"><img src="images/painter-scaffold.jpg" alt="Painter on scaffolding painting a ceiling, black and white photo"></div>
+    <div class="feature-stack">
+      <div class="quote">
+        <blockquote>"They were in and out in three days, the lines are razor sharp, and they left the place cleaner than before."</blockquote>
+        <cite>Sample review · Kitchen &amp; hallway repaint</cite>
+      </div>
+      <div class="mini"><img src="images/house-ladders.jpg" alt="Two painters on ladders working on a lilac house facade"></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card">
+      <img src="images/roller.jpg" alt="" aria-hidden="true">
+      <div>
+        <p class="eyebrow" style="color:rgba(255,255,255,.7)">Free, no-obligation quote</p>
+        <h2>Let's pick<br>a <em>colour</em>.</h2>
+        <p>Tell us a little about the job and we'll get back to you within one working day to book a visit.</p>
+      </div>
+      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Thanks, we\'ll be in touch ✓';">
+        <div class="row">
+          <label>Name<input type="text" placeholder="Your name" required></label>
+          <label>Phone<input type="tel" placeholder="Phone number"></label>
+        </div>
+        <label>Email<input type="email" placeholder="you@example.com" required></label>
+        <label>Type of job
+          <select><option>Interior</option><option>Exterior</option><option>Commercial</option><option>Not sure yet</option></select>
+        </label>
+        <label>Details<textarea placeholder="Rooms, rough size, timing…"></textarea></label>
+        <button class="btn btn-accent" type="submit">Request my quote →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Brushwork Painting Co.</span>
+    <span>Fully insured · Mon–Sat, 7am–6pm</span>
+    <span>hello@brushwork.example · +00 000 000 000</span>
+  </div>
+</footer>
+
+<script>
+  const room = document.getElementById('room');
+  const label = document.getElementById('roomLabel');
+  document.querySelectorAll('.swatch').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      btn.setAttribute('aria-pressed', 'true');
+      room.style.backgroundColor = btn.dataset.c;
+      const name = btn.querySelector('b').textContent;
+      label.textContent = 'Preview: ' + name;
+      const dark = ['Harbour', 'Forest', 'Terracotta'].includes(name);
+      room.style.color = dark ? 'rgba(255,255,255,.75)' : 'rgba(0,0,0,.55)';
+    });
+  });
+</script>
+</body>
+</html>
